@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Assessment | NovaGen Research Labs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>NovaGen Research Labs</h1>
+        <p>Health Risk Classification System</p>
+    </header>
+
+    <main>
+        <h2>Health Assessment Form</h2>
+        <p>Enter your information below.</p>
+
+        <form action="{{ url_for('predict') }}" method="POST">
+
+            <h3>Personal Information</h3>
+
+            <label>Age</label>
+            <input type="number" name="Age" min="0" max="100" required>
+
+            <label>BMI</label>
+            <input type="number" name="BMI" step="any" required>
+
+            <h3>Health Information</h3>
+
+            <label>Blood Pressure</label>
+            <input type="number" name="Blood_Pressure" step="any" required>
+
+            <label>Cholesterol</label>
+            <input type="number" name="Cholesterol" step="any" required>
+
+            <label>Glucose Level</label>
+            <input type="number" name="Glucose_Level" step="any" required>
+
+            <label>Heart Rate</label>
+            <input type="number" name="Heart_Rate" step="any" required>
+
+            <label>Sleep Hours</label>
+            <input type="number" name="Sleep_Hours" step="any" required>
+
+            <label>Exercise Hours</label>
+            <input type="number" name="Exercise_Hours" step="any" required>
+
+            <label>Water Intake</label>
+            <input type="number" name="Water_Intake" step="any" required>
+
+            <label>Stress Level</label>
+            <input type="number" name="Stress_Level" step="any" required>
+
+            <h3>Lifestyle Information</h3>
+
+            {% for feature in [
+                'Smoking', 'Alcohol', 'Diet',
+                'MentalHealth', 'PhysicalActivity',
+                'MedicalHistory', 'Allergies'
+            ] %}
+                <label>{{ feature.replace('_', ' ') }}</label>
+                <select name="{{ feature }}" required>
+                    <option value="">Select value</option>
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                </select>
+            {% endfor %}
+
+            <h3>Diet Preference</h3>
+
+            <label>Diet Type</label>
+            <select id="diet_type" required>
+                <option value="">Select Diet Type</option>
+                <option value="vegan">Vegan</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="other">Other</option>
+            </select>
+
+            <input type="hidden" name="Diet_Type__Vegan" id="vegan" value="0">
+            <input type="hidden" name="Diet_Type__Vegetarian" id="vegetarian" value="0">
+
+            <h3>Blood Group</h3>
+
+            <label>Blood Group</label>
+            <select id="blood_group" required>
+                <option value="">Select Blood Group</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="AB">AB</option>
+                <option value="O">O</option>
+            </select>
+
+            <input type="hidden" name="Blood_Group_AB" id="blood_ab" value="0">
+            <input type="hidden" name="Blood_Group_B" id="blood_b" value="0">
+            <input type="hidden" name="Blood_Group_O" id="blood_o" value="0">
+
+            <button type="submit" class="btn">
+                Predict Health Classification
+            </button>
+
+        </form>
+    </main>
+</div>
+
+<script>
+    document.getElementById("diet_type").addEventListener("change", function() {
+        document.getElementById("vegan").value =
+            this.value === "vegan" ? 1 : 0;
+
+        document.getElementById("vegetarian").value =
+            this.value === "vegetarian" ? 1 : 0;
+    });
+
+    document.getElementById("blood_group").addEventListener("change", function() {
+        document.getElementById("blood_ab").value =
+            this.value === "AB" ? 1 : 0;
+
+        document.getElementById("blood_b").value =
+            this.value === "B" ? 1 : 0;
+
+        document.getElementById("blood_o").value =
+            this.value === "O" ? 1 : 0;
+    });
+</script>
+
+</body>
+</html>

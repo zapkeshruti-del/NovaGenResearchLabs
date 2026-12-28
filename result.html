@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result | NovaGen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>NovaGen Research Labs</h1>
+        <p>Health Risk Classification System</p>
+    </header>
+
+    <main class="result-main">
+
+        <div class="result-icon">✓</div>
+
+        <h2>Health Assessment Completed!</h2>
+
+        <div class="result-card">
+            <p class="result-label">Your Predicted Class</p>
+
+            <h1 class="prediction-number">
+                {{ prediction }}
+            </h1>
+
+            <p class="result-description">
+                Your Random Forest machine learning model
+                has successfully generated this prediction.
+            </p>
+        </div>
+
+        <p class="disclaimer">
+            <strong>Important:</strong> This prediction is for
+            educational and research purposes only. It is not
+            a medical diagnosis.
+        </p>
+
+        <a href="/health-form" class="btn">New Assessment</a>
+
+        <a href="/" class="home-link">Back to Home</a>
+
+    </main>
+
+    <footer>
+        <p>© 2026 NovaGen Research Labs</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
