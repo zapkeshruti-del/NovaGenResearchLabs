@@ -1,0 +1,126 @@
+# NovaGen Research Labs – Health Risk Classification
+
+## Project Overview
+
+NovaGen Research Labs is a Machine Learning project that predicts health-related classification outcomes using patient health and lifestyle information.
+
+The project uses multiple Machine Learning algorithms and selects the best-performing model. A Flask web application allows users to enter health-related information and receive a model prediction.
+
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Seaborn
+- Flask
+- HTML
+- CSS
+- Joblib
+
+## Machine Learning Algorithms
+
+The following algorithms were implemented and compared:
+
+1. Logistic Regression
+2. Gaussian Naive Bayes
+3. Decision Tree Classifier
+4. Random Forest Classifier
+
+## Model Performance
+
+| Algorithm | Accuracy |
+|---|---:|
+| Logistic Regression | 81.36% |
+| Gaussian Naive Bayes | 80.31% |
+| Decision Tree | 89.37% |
+| Random Forest | 93.66% |
+
+**Best Performing Model:** Random Forest Classifier
+
+## Project Features
+
+- Dataset loading and preprocessing
+- Exploratory Data Analysis (EDA)
+- Feature scaling using StandardScaler
+- Training and comparison of multiple ML algorithms
+- Random Forest model selection
+- Model serialization using Joblib
+- Flask web application
+- Interactive health assessment form
+- Prediction result display
+
+## Project Structure
+
+```text
+NovaGen-Health-Classification/
+│
+├── datasets/
+│   └── novagen_dataset.csv
+│
+├── templates/
+│   ├── index.html
+│   ├── health_form.html
+│   └── result.html
+│
+├── static/
+│   └── style.css
+│
+├── train_model.py
+├── app.py
+├── health_model.pkl
+└── README.md
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd NovaGen-Health-Classification
+```
+
+### 3. Install dependencies
+
+```bash
+pip install pandas numpy scikit-learn matplotlib seaborn flask joblib
+```
+
+### 4. Train the model
+
+```bash
+python train_model.py
+```
+
+### 5. Run the Flask application
+
+```bash
+python app.py
+```
+
+### 6. Open in browser
+
+```text
+http://127.0.0.1:5000/
+```
+
+## Model Evaluation
+
+The Random Forest Classifier achieved **93.66% accuracy** on the held-out test dataset.
+
+The model was evaluated using accuracy, precision, recall, F1-score, and confusion matrix.
+
+## Disclaimer
+
+This project is developed for educational and research purposes only. Model predictions are not medical diagnoses and should not be used as a substitute for professional medical advice.
+
+## Author
+
+Developed as a Machine Learning and Flask application project.
